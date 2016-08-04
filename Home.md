@@ -19,7 +19,14 @@ The "systemd" offers the following benefits over init:
 The "**systemd**" is the first process that starts after the system boots, and is the final process that is running when the system shuts down. systemd controls the final stages of booting and prepares the system for use. systemd also speeds up booting by loading services concurrently.
 
 
+
+
+
 ![SystemD Components](https://github.com/gurucp/Systemd/blob/master/Systemd-components.png)
+
+
+
+
 
 
 ###1.1 Linux Boot Process
