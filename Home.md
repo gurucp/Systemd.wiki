@@ -48,6 +48,12 @@ When a Linux system boots, it performs the following operations:
  5. The kernel starts the systemd process with a process ID of 1 (PID 1). systemd is the ancestor of all processes on a system. systemd reads its configuration
     from files in the /etc/systemd directory. The /etc/systemd/system.conf file controls how systemd handles system initialization.
 
+    Example:
+             [root@gcpadman-laptop ~]# ps 1
+              PID TTY      STAT   TIME COMMAND
+    1 ?        Ss     0:02 /usr/lib/systemd/systemd --switched-root --system --deserialize 24
+
+
  6. systemd reads the file linked by /etc/systemd/system/default.target, for example /usr/lib/systemd/system/multi-user.target, to determine the default system target.
     The system target file defines the services that systemd starts. systemd brings the system to the state defined by the system target, performing system 
     initialization tasks such as:
