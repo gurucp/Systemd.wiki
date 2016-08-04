@@ -28,29 +28,29 @@ The "**systemd**" is the first process that starts after the system boots, and i
 
 When a Linux system boots, it performs the following operations:
 
-    1. The computer's BIOS performs a power-on self-test (POST), and then locates and initializes any peripheral devices including the hard disk.
+ 1. The computer's BIOS performs a power-on self-test (POST), and then locates and initializes any peripheral devices including the hard disk.
 
-    2. The BIOS reads the Master Boot Record (MBR) into memory from the boot device. The MBR stores information about the organization of partitions on that device.
-       On a computer with x86 architecture, the MBR occupies the first 512 bytes of the boot device. The first 446 bytes contain boot code that points to the boot
-       loader program, which can be on the same device or on another device. The next 64 bytes contain the partition table. The final two bytes are the boot signature,
-       which is used for error detection (MBR = 512 Bytes. 446 (Boot code) + 64 (Partition Table) + 2 (Signature)= 512.
+ 2. The BIOS reads the Master Boot Record (MBR) into memory from the boot device. The MBR stores information about the organization of partitions on that device.
+    On a computer with x86 architecture, the MBR occupies the first 512 bytes of the boot device. The first 446 bytes contain boot code that points to the boot
+    loader program, which can be on the same device or on another device. The next 64 bytes contain the partition table. The final two bytes are the boot signature,
+    which is used for error detection (MBR = 512 Bytes. 446 (Boot code) + 64 (Partition Table) + 2 (Signature)= 512.
 
-    3. The default boot loader program used on most of the Linux is GRUB 2, which stands for GRand Unified Bootloader version 2. The boot loader loads the
-       vmlinuz kernel image file into memory and extracts the contents of the initramfs image file into a temporary, memory-based file system (tmpfs).
+ 3. The default boot loader program used on most of the Linux is GRUB 2, which stands for GRand Unified Bootloader version 2. The boot loader loads the
+    vmlinuz kernel image file into memory and extracts the contents of the initramfs image file into a temporary, memory-based file system (tmpfs).
 
-    4. The kernel loads the driver modules from the initramfs file system that are needed to access the root file system.
+ 4. The kernel loads the driver modules from the initramfs file system that are needed to access the root file system.
 
-    5. The kernel starts the systemd process with a process ID of 1 (PID 1). systemd is the ancestor of all processes on a system. systemd reads its configuration
-       from files in the /etc/systemd directory. The /etc/systemd/system.conf file controls how systemd handles system initialization.
+ 5. The kernel starts the systemd process with a process ID of 1 (PID 1). systemd is the ancestor of all processes on a system. systemd reads its configuration
+    from files in the /etc/systemd directory. The /etc/systemd/system.conf file controls how systemd handles system initialization.
 
-    6. systemd reads the file linked by /etc/systemd/system/default.target, for example /usr/lib/systemd/system/multi-user.target, to determine the default system target.
-       The system target file defines the services that systemd starts. systemd brings the system to the state defined by the system target, performing system 
-       initialization tasks such as:
+ 6. systemd reads the file linked by /etc/systemd/system/default.target, for example /usr/lib/systemd/system/multi-user.target, to determine the default system target.
+    The system target file defines the services that systemd starts. systemd brings the system to the state defined by the system target, performing system 
+    initialization tasks such as:
 
 
-       Example:
+ Example:
 
-                
+             
 
            root@gcpadman-laptop ~]# ls -l /etc/systemd/system/default.target 
            lrwxrwxrwx. 1 root root 36 Jul 25 12:24 /etc/systemd/system/default.target -> /lib/systemd/system/graphical.target
@@ -58,18 +58,18 @@ When a Linux system boots, it performs the following operations:
 
 
 
-            Setting the host name.
+    * Setting the host name.
 
-            Initializing the network.
+    * Initializing the network.
 
-            Initializing SELinux based on its configuration.
+    * Initializing SELinux based on its configuration.
 
-            Printing a welcome banner.
+    * Printing a welcome banner.
 
-            Initializing the system hardware based on kernel boot arguments.
+    * Initializing the system hardware based on kernel boot arguments.
 
-            Mounting the file systems, including virtual file systems such as the /proc file system.
+    * Mounting the file systems, including virtual file systems such as the /proc file system.
 
-            Cleaning up directories in /var.
+    * Cleaning up directories in /var.
 
-            Starting swapping.
+    * Starting swapping.
