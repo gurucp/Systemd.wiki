@@ -40,6 +40,10 @@ When a Linux system boots, it performs the following operations:
     loader program, which can be on the same device or on another device. The next 64 bytes contain the partition table. The final two bytes are the boot signature,
     which is used for error detection (MBR = 512 Bytes. 446 (Boot code) + 64 (Partition Table) + 2 (Signature)= 512.
 
+
+  ![Master Boot Record](https://github.com/gurucp/Systemd/blob/master/mbr.jpg)
+
+
  3. The default boot loader program used on most of the Linux is GRUB 2, which stands for GRand Unified Bootloader version 2. The boot loader loads the
     vmlinuz kernel image file into memory and extracts the contents of the initramfs image file into a temporary, memory-based file system (tmpfs).
 
