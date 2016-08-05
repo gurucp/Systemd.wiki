@@ -2,7 +2,7 @@
 
 ### 1. What is systemd?
 
-The **systemd** is the new system and service manager in Linux mainly from Fedora 18 and now adopted by many major Linux distro. The Systemd replaces the Upstart init daemon while providing backward compatibility for legacy System V ( Run Control scripts - RC ) service scripts. 
+The **systemd** is the new system and service manager in Linux mainly from Fedora 18 and now adopted by many major Linux distro. The Systemd replaces the Upstart init daemon while providing backward compatibility for legacy System V ( Run Control scripts - RC ) service scripts.
 
 The "systemd" offers the following benefits over init:
 
@@ -48,31 +48,27 @@ When a Linux system boots, it performs the following operations:
  5. The kernel starts the systemd process with a process ID of 1 (PID 1). systemd is the ancestor of all processes on a system. systemd reads its configuration
     from files in the /etc/systemd directory. The /etc/systemd/system.conf file controls how systemd handles system initialization.
 
-          Example:
+Example:
+
+     [root@gcpadman-laptop ~]# ps 1
+     PID TTY      STAT   TIME COMMAND
+     1 ?        Ss     0:02 /usr/lib/systemd/systemd --switched-root --system --deserialize 24
 
 
 
-             
-
-            [root@gcpadman-laptop ~]# ps 1
-            PID TTY      STAT   TIME COMMAND
-            1 ?        Ss     0:02 /usr/lib/systemd/systemd --switched-root --system --deserialize 24
-
-
-
-
- 6. systemd reads the file linked by /etc/systemd/system/default.target, for example /usr/lib/systemd/system/multi-user.target, to determine the default system target.
-    The system target file defines the services that systemd starts. systemd brings the system to the state defined by the system target, performing system 
+6.
+    systemd reads the file linked by /etc/systemd/system/default.target, for example /usr/lib/systemd/system/multi-user.target, to determine the default system target.
+    The system target file defines the services that systemd starts. systemd brings the system to the state defined by the system target, performing system
     initialization tasks such as:
 
 
  Example:
 
-             
 
-           root@gcpadman-laptop ~]# ls -l /etc/systemd/system/default.target 
+
+           root@gcpadman-laptop ~]# ls -l /etc/systemd/system/default.target
            lrwxrwxrwx. 1 root root 36 Jul 25 12:24 /etc/systemd/system/default.target -> /lib/systemd/system/graphical.target
-                
+
 
 
 
@@ -93,10 +89,10 @@ When a Linux system boots, it performs the following operations:
     * Starting swapping.
 
 
-### 1.2 Fundamentals of systemd 
+### 1.2 Fundamentals of systemd
 
-###Note: 
-    Check this inittab file. This means no more inittab and only it's dead body present. 
+###Note:
+    Check this inittab file. This means no more inittab and only it's dead body present.
 
 
         [root@gcpadman-laptop ~]# cat /etc/inittab
@@ -126,7 +122,7 @@ When a Linux system boots, it performs the following operations:
 
      Let me try to enable this service using systemctl and carefully check the output;
 
-        [root@gcpadman-laptop ~]# systemctl enable cups.service 
+        [root@gcpadman-laptop ~]# systemctl enable cups.service
         Created symlink from /etc/systemd/system/printer.target.wants/cups.service to /usr/lib/systemd/system/cups.service.
         Created symlink from /etc/systemd/system/sockets.target.wants/cups.socket to /usr/lib/systemd/system/cups.socket.
         Created symlink from /etc/systemd/system/multi-user.target.wants/cups.path to /usr/lib/systemd/system/cups.path.
@@ -139,8 +135,8 @@ When a Linux system boots, it performs the following operations:
         lrwxrwxrwx 1 root root 35 Aug  4 21:25 /etc/systemd/system/sockets.target.wants/cups.socket -> /usr/lib/systemd/system/cups.socket
 
 
-     When /etc/inittab itself is not available then their must not be any run levels !!!! that is 100% right, looks like someone copied this concept from Solaris 10 
-     where they use SMF concept to manage system runlevel and to manage services. 
+     When /etc/inittab itself is not available then their must not be any run levels !!!! that is 100% right, looks like someone copied this concept from Solaris 10
+     where they use SMF concept to manage system runlevel and to manage services.
 
      Systemd has replaced runlevels with target. Let us understand important targets;
 
@@ -184,13 +180,8 @@ When a Linux system boots, it performs the following operations:
 
      * basic.target
      * emergency.target
-     * graphical.target 
+     * graphical.target
      * multi-user.target
-     * rescue.target 
+     * rescue.target
      * shutdown.target
-     * sysinit.target 
-
-
-
-
-
+     * sysinit.target
