@@ -64,35 +64,32 @@ Example:
 
  Example:
 
-
-
-           root@gcpadman-laptop ~]# ls -l /etc/systemd/system/default.target
-           lrwxrwxrwx. 1 root root 36 Jul 25 12:24 /etc/systemd/system/default.target -> /lib/systemd/system/graphical.target
-
+        [root@gcpadman-laptop ~]# ls -l /etc/systemd/system/default.target
+        lrwxrwxrwx. 1 root root 36 Jul 25 12:24 /etc/systemd/system/default.target -> /lib/systemd/system/graphical.target
 
 
 
-    * Setting the host name.
+* Setting the host name.
 
-    * Initializing the network.
+* Initializing the network.
 
-    * Initializing SELinux based on its configuration.
+* Initializing SELinux based on its configuration.
 
-    * Printing a welcome banner.
+* Printing a welcome banner.
 
-    * Initializing the system hardware based on kernel boot arguments.
+* Initializing the system hardware based on kernel boot arguments.
 
-    * Mounting the file systems, including virtual file systems such as the /proc file system.
+* Mounting the file systems, including virtual file systems such as the /proc file system.
 
-    * Cleaning up directories in /var.
+* Cleaning up directories in /var.
 
-    * Starting swapping.
+* Starting swapping.
 
 
 ### 1.2 Fundamentals of systemd
 
 ###Note:
-    Check this inittab file. This means no more inittab and only it's dead body present.
+Check this inittab file. This means no more inittab and only it's dead body present.
 
 
         [root@gcpadman-laptop ~]# cat /etc/inittab
@@ -114,20 +111,20 @@ Example:
         # systemctl set-default TARGET.target
 
 
-     Now let us try to understand this by doing some reverse engineering rather then just reading. Please take example of any disabled service ( I have taken cups ):
+Now let us try to understand this by doing some reverse engineering rather then just reading. Please take example of any disabled service ( I have taken cups ):
 
         [root@gcpadman-laptop ~]# systemctl list-unit-files --type service | grep cups
         cups-browsed.service                        disabled
         cups.service                                disabled
 
-     Let me try to enable this service using systemctl and carefully check the output;
+Let me try to enable this service using systemctl and carefully check the output;
 
         [root@gcpadman-laptop ~]# systemctl enable cups.service
         Created symlink from /etc/systemd/system/printer.target.wants/cups.service to /usr/lib/systemd/system/cups.service.
         Created symlink from /etc/systemd/system/sockets.target.wants/cups.socket to /usr/lib/systemd/system/cups.socket.
         Created symlink from /etc/systemd/system/multi-user.target.wants/cups.path to /usr/lib/systemd/system/cups.path.
 
-     So systemctl created below 3 soft links for me..!!
+So systemctl created below 3 soft links for me..!!
 
         [root@gcpadman-laptop sockets.target.wants]# ls -l /etc/systemd/system/*/cups*
         lrwxrwxrwx 1 root root 33 Aug  4 21:25 /etc/systemd/system/multi-user.target.wants/cups.path -> /usr/lib/systemd/system/cups.path
@@ -135,10 +132,10 @@ Example:
         lrwxrwxrwx 1 root root 35 Aug  4 21:25 /etc/systemd/system/sockets.target.wants/cups.socket -> /usr/lib/systemd/system/cups.socket
 
 
-     When /etc/inittab itself is not available then their must not be any run levels !!!! that is 100% right, looks like someone copied this concept from Solaris 10
-     where they use SMF concept to manage system runlevel and to manage services.
+When /etc/inittab itself is not available then their must not be any run levels !!!! that is 100% right, looks like someone copied this concept from Solaris 10
+where they use SMF concept to manage system runlevel and to manage services.
 
-     Systemd has replaced runlevels with target. Let us understand important targets;
+Systemd has replaced runlevels with target. Let us understand important targets;
 
 
 
@@ -176,12 +173,12 @@ Example:
 
 
 
-     After seeing the above example I feel for a sysadmin below are some of the important targets;
+After seeing the above example I feel for a sysadmin below are some of the important targets;
 
-     * basic.target
-     * emergency.target
-     * graphical.target
-     * multi-user.target
-     * rescue.target
-     * shutdown.target
-     * sysinit.target
+* basic.target
+* emergency.target
+* graphical.target
+* multi-user.target
+* rescue.target
+* shutdown.target
+* sysinit.target
